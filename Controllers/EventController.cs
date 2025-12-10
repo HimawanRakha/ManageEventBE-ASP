@@ -46,7 +46,6 @@ namespace ManageEventBackend.Controllers
             var existingEvent = await _mongo.Events.Find(e => e.Id == id).FirstOrDefaultAsync();
             if (existingEvent == null) return NotFound();
 
-            // Partial update: hanya update field yang dikirim
             existingEvent.Title = updatedEvent.Title ?? existingEvent.Title;
             existingEvent.Description = updatedEvent.Description ?? existingEvent.Description;
             existingEvent.Date = updatedEvent.Date != default ? updatedEvent.Date : existingEvent.Date;
